@@ -1,0 +1,177 @@
+<div class="page-bg">
+  <div class="container">
+    <header class="hero">
+      <div class="top-nav">
+        @if (currentUser; as user) {
+          <div class="user-status">
+            <span class="user-greeting">{{ user.name }}</span>
+            <span class="role-pill">{{ isAdmin ? 'Администратор' : 'Пользователь' }}</span>
+          </div>
+        } @else {
+          <span class="guest-label">Гостевой режим</span>
+        }
+      </div>
+
+      <h1>Историческая хронология</h1>
+      <p>Интерактивная лента ключевых событий и эпох</p>
+
+      <div class="controls-panel">
+        <div class="search-box">
+          <input
+            type="text"
+            [(ngModel)]="searchQuery"
+            placeholder="Поиск по названию, году, описанию или участникам..."
+            aria-label="Поиск по событиям"
+          />
+          @if (searchQuery || selectedEra !== 'Все') {
+            <button type="button" class="btn-reset" (click)="resetFilters()">Сбросить</button>
+          }
+        </div>
+
+        <div class="filter-bar">
+          <button (click)="selectEra('Все')" [class.active]="selectedEra === 'Все'">
+            Все эпохи ({{ events.length }})
+          </button>
+          @for (stat of eraStats; track stat.era) {
+            <button
+              (click)="selectEra(stat.era)"
+              [class.active]="selectedEra === stat.era"
+            >
+              {{ stat.era }} ({{ stat.count }})
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="overview-strip">
+        @for (stat of eraStats; track stat.era) {
+          <div
+            class="overview-card"
+            [class.active-card]="selectedEra === stat.era"
+            (click)="selectEra(stat.era)"
+          >
+            <div class="overview-top">
+              <span class="overview-era">{{ stat.era }}</span>
+              <span class="overview-num">{{ stat.count }} · {{ stat.percent }}%</span>
+            </div>
+            <div class="overview-bar">
+              <div class="overview-fill" [style.width.%]="stat.percent"></div>
+            </div>
+          </div>
+        }
+      </div>
+    </header>
+
+    @if (errorMessage) {
+      <div class="empty-state">
+        <p class="error-text">{{ errorMessage }}</p>
+      </div>
+    } @else if (filteredEvents.length === 0) {
+      <div class="empty-state">
+        <p>По заданным параметрам события не найдены.</p>
+        <button type="button" class="btn-reset-lg" (click)="resetFilters()">Показать все события</button>
+      </div>
+    } @else {
+      <div class="timeline">
+        @for (item of filteredEvents; track item.id ?? $index) {
+          <article
+            class="timeline-row"
+            [class.era-ancient]="item.era === 'Древний мир'"
+            [class.era-medieval]="item.era === 'Средневековье'"
+            [class.era-modern]="item.era === 'Новое время'"
+          >
+            <div class="axis-col">
+              <div class="timeline-year">
+                {{ item.year < 0 ? (-item.year + ' г. до н. э.') : (item.year + ' г.') }}
+              </div>
+              <span class="era-tag">{{ item.era }}</span>
+              <span class="axis-dot"></span>
+            </div>
+
+            <div
+              class="event-card"
+              (click)="openDetails(item)"
+              role="button"
+              tabindex="0"
+              (keydown.enter)="openDetails(item)"
+            >
+              @if (item.imageUrl) {
+                <div class="event-media">
+                  <img [src]="item.imageUrl" [alt]="item.title" class="card-thumb">
+                </div>
+              }
+
+              <div class="event-body">
+                <div class="event-meta">
+                  <span class="badge">{{ item.era }}</span>
+                </div>
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.description }}</p>
+
+                <div class="card-footer">
+                  <span class="more-hint">Подробнее →</span>
+                  <button
+                    type="button"
+                    class="btn-fav"
+                    [class.active]="isFavorite(item)"
+                    (click)="toggleFavorite($event, item)"
+                  >
+                    {{ isFavorite(item) ? '★ В избранном' : '☆ В избранное' }}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    }
+
+    @if (selectedEvent) {
+      <div class="modal-backdrop" (click)="closeDetails()">
+        <div class="modal-box" (click)="$event.stopPropagation()">
+          <div class="modal-top">
+            <span class="badge">{{ selectedEvent.era }}</span>
+            <button type="button" class="btn-close" (click)="closeDetails()" aria-label="Закрыть">✕</button>
+          </div>
+
+          <div class="modal-year">
+            {{ selectedEvent.year < 0 ? (-selectedEvent.year + ' г. до н. э.') : (selectedEvent.year + ' г.') }}
+          </div>
+          <h2>{{ selectedEvent.title }}</h2>
+
+          @if (selectedEvent.imageUrl) {
+            <img [src]="selectedEvent.imageUrl" [alt]="selectedEvent.title" class="modal-image">
+          }
+
+          <p class="modal-desc">{{ selectedEvent.description }}</p>
+
+          <div class="detail-block">
+            <h4>Участники</h4>
+            <p>{{ selectedEvent.participants || 'Данные об участниках не указаны.' }}</p>
+          </div>
+
+          <div class="detail-block">
+            <h4>Причины</h4>
+            <p>{{ selectedEvent.causes || 'Причины не указаны.' }}</p>
+          </div>
+
+          <div class="detail-block">
+            <h4>Последствия</h4>
+            <p>{{ selectedEvent.consequences || 'Последствия не указаны.' }}</p>
+          </div>
+
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn-fav"
+              [class.active]="isFavorite(selectedEvent!)"
+              (click)="toggleFavorite($event, selectedEvent!)"
+            >
+              {{ isFavorite(selectedEvent!) ? '★ В избранном' : '☆ В избранное' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

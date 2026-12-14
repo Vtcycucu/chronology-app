@@ -1,0 +1,167 @@
+* {
+  box-sizing: border-box;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+}
+
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  background: #1e293b;
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+}
+
+.brand {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.05rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+
+.nav-links a {
+  color: #cbd5e1;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 0.95rem;
+}
+
+.nav-links a:hover {
+  color: #fff;
+}
+
+.nav-links a.login-link {
+  color: #38bdf8;
+}
+
+.site-footer {
+  background: #0f172a;
+  color: #cbd5e1;
+  margin-top: 48px;
+  border-top: 1px solid #1e293b;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footer-info strong {
+  color: #fff;
+  font-size: 1rem;
+}
+
+.footer-info span {
+  font-size: 0.88rem;
+  color: #94a3b8;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-links a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+  color: #38bdf8;
+}
+
+.footer-bottom {
+  border-top: 1px solid #1e293b;
+  padding: 12px 24px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+.nav-logout-btn,
+.footer-logout-btn {
+  background: transparent;
+  border: 1px solid #475569;
+  color: #cbd5e1;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.88rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nav-logout-btn:hover,
+.footer-logout-btn:hover {
+  color: #fff;
+  border-color: #94a3b8;
+}
+@media (max-width: 520px) {
+  .top-nav {
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    gap: 8px 10px;
+  }
+
+  .brand {
+    font-size: 0.95rem;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+  }
+
+  .footer-inner {
+    padding: 18px 14px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-bottom {
+    padding: 10px 14px;
+    text-align: left;
+  }
+}

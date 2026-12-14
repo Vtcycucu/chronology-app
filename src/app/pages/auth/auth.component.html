@@ -1,0 +1,48 @@
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <h2>{{ isLoginMode ? 'Вход в систему' : 'Регистрация' }}</h2>
+
+    <form [formGroup]="authForm" (ngSubmit)="onSubmit()">
+      @if (!isLoginMode) {
+        <div class="form-group">
+          <label>Имя</label>
+          <input type="text" formControlName="name" placeholder="Введите имя">
+          @if (authForm.get('name')?.touched && authForm.get('name')?.errors?.['required']) {
+            <small class="error">Имя обязательно для регистрации</small>
+          }
+          @if (authForm.get('name')?.touched && authForm.get('name')?.errors?.['maxlength']) {
+            <small class="error">Имя не должно превышать 50 символов</small>
+          }
+        </div>
+      }
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" formControlName="email" placeholder="example@mail.ru">
+        @if (authForm.get('email')?.touched && authForm.get('email')?.invalid) {
+          <small class="error">Введите корректный email</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label>Пароль</label>
+        <input type="password" formControlName="password" placeholder="Минимум 6 символов">
+        @if (authForm.get('password')?.touched && authForm.get('password')?.invalid) {
+          <small class="error">Пароль должен быть от 6 до 50 символов</small>
+        }
+      </div>
+
+      @if (errorMessage) {
+        <p class="error-banner">{{ errorMessage }}</p>
+      }
+
+      <button type="submit" [disabled]="authForm.invalid" class="btn-primary">
+        {{ isLoginMode ? 'Войти' : 'Зарегистрироваться' }}
+      </button>
+    </form>
+
+    <button type="button" class="btn-link" (click)="toggleMode()">
+      {{ isLoginMode ? 'Нет аккаунта? Зарегистрироваться' : 'Уже есть аккаунт? Войти' }}
+    </button>
+  </div>
+</div>

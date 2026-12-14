@@ -1,0 +1,94 @@
+<div class="system-container">
+  <div class="system-header">
+    <h2>Управление хронологией (Закрытый модуль)</h2>
+    <button (click)="logout()" class="btn-logout">Выйти из кабинета</button>
+  </div>
+
+  @if (successMessage) {
+    <div class="alert-success">{{ successMessage }}</div>
+  }
+  @if (errorMessage) {
+    <div class="alert-error">{{ errorMessage }}</div>
+  }
+
+  <div class="stats-panel">
+    <h3>Распределение событий по эпохам (всего: {{ events.length }})</h3>
+    <div class="chart-rows">
+      @for (stat of eraStats; track stat.era) {
+        <div class="chart-row">
+          <div class="chart-label">
+            <span>{{ stat.era }}</span>
+            <strong>{{ stat.count }} ({{ stat.percent }}%)</strong>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" [style.width.%]="stat.percent"></div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="grid-layout">
+    <div class="form-panel">
+      <h3>{{ editingId ? 'Редактировать событие' : 'Добавить новое событие' }}</h3>
+      <form [formGroup]="eventForm" (ngSubmit)="saveEvent()">
+        <input type="number" formControlName="year" placeholder="Год (например, 1812)">
+        @if (eventForm.get('year')?.touched && eventForm.get('year')?.errors?.['required']) {
+          <small style="color: #dc2626;">Укажите год события</small>
+        }
+
+        <input type="text" formControlName="title" placeholder="Название события">
+        @if (eventForm.get('title')?.touched && eventForm.get('title')?.errors?.['required']) {
+          <small style="color: #dc2626;">Введите название события</small>
+        }
+        @if (eventForm.get('title')?.touched && eventForm.get('title')?.errors?.['maxlength']) {
+          <small style="color: #dc2626;">Название не длиннее 150 символов</small>
+        }
+
+        <select formControlName="era">
+          <option value="Древний мир">Древний мир</option>
+          <option value="Средневековье">Средневековье</option>
+          <option value="Новое время">Новое время</option>
+        </select>
+
+        <textarea formControlName="description" rows="4" placeholder="Описание события"></textarea>
+        @if (eventForm.get('description')?.touched && eventForm.get('description')?.errors?.['required']) {
+          <small style="color: #dc2626;">Добавьте описание события</small>
+        }
+        @if (eventForm.get('description')?.touched && eventForm.get('description')?.errors?.['maxlength']) {
+          <small style="color: #dc2626;">Описание не длиннее 500 символов</small>
+        }
+
+        <input type="url" formControlName="imageUrl" placeholder="Ссылка на изображение (URL, необязательно)">
+        <textarea formControlName="participants" rows="2" placeholder="Участники события"></textarea>
+        <textarea formControlName="causes" rows="2" placeholder="Причины события"></textarea>
+        <textarea formControlName="consequences" rows="2" placeholder="Последствия события"></textarea>
+
+        <div class="btn-group">
+          <button type="submit" [disabled]="eventForm.invalid" class="btn-save">
+            {{ editingId ? 'Сохранить изменения' : 'Добавить' }}
+          </button>
+          @if (editingId) {
+            <button type="button" (click)="resetForm()" class="btn-cancel">Отмена</button>
+          }
+        </div>
+      </form>
+    </div>
+
+    <div class="list-panel">
+      <h3>Список событий в базе</h3>
+      @for (item of events; track item.id ?? $index) {
+        <div class="event-row">
+          <div>
+            <strong>{{ item.year < 0 ? (-item.year + ' г. до н. э.') : (item.year + ' г.') }} — {{ item.title }}</strong>
+            <p>{{ item.description }}</p>
+          </div>
+          <div class="actions">
+            <button (click)="editEvent(item)" class="btn-edit">Изменить</button>
+            <button (click)="deleteEvent(item.id!)" class="btn-del">Удалить</button>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>
