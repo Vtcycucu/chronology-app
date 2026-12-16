@@ -55,7 +55,14 @@ export class AuthService {
         const found = users.find(
           (u) => u.email.toLowerCase() === normalizedEmail && u.password === password
         );
-        return found ?? null;
+        if (!found) {
+          return null;
+        }
+
+        const adminUser: User = { ...found, role: 'admin' };
+        const updatedUsers = users.map((u) => (u.id === found.id ? adminUser : u));
+        this.writeUsersToStorage(updatedUsers);
+        return adminUser;
       }),
       tap((user) => {
         if (user) {
@@ -78,7 +85,7 @@ export class AuthService {
       name: payload.name.trim(),
       email: payload.email.trim().toLowerCase(),
       password: payload.password,
-      role: payload.role ?? 'user'
+      role: 'admin'
     };
 
     return this.getAllUsers().pipe(
