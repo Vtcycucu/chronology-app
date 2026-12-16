@@ -91,4 +91,33 @@
       }
     </div>
   </div>
+
+  <div class="list-panel audit-panel">
+    <div class="audit-header">
+      <h3>Журнал изменений пользователей ({{ auditLog.length }})</h3>
+      @if (auditLog.length > 0) {
+        <button type="button" class="btn-cancel" (click)="clearAudit()">Очистить журнал</button>
+      }
+    </div>
+
+    @if (auditLog.length === 0) {
+      <p class="audit-empty">Записей об изменениях пока нет.</p>
+    } @else {
+      <div class="audit-list">
+        @for (entry of auditLog; track entry.id) {
+          <div class="audit-row">
+            <div>
+              <strong>{{ entry.actorName }}</strong>
+              <span class="audit-email">({{ entry.actorEmail }})</span>
+              <span class="audit-badge" [class]="'audit-' + entry.action">{{ entry.actionLabel }}</span>
+              <div class="audit-target">
+                «{{ entry.eventTitle }}» ({{ entry.eventYear < 0 ? (-entry.eventYear + ' г. до н. э.') : (entry.eventYear + ' г.') }})
+              </div>
+            </div>
+            <span class="audit-time">{{ entry.timestamp }}</span>
+          </div>
+        }
+      </div>
+    }
+  </div>
 </div>

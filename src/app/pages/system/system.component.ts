@@ -2,7 +2,7 @@ import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { TimelineService } from '../../services/timeline.service';
+import { AuditLogEntry, TimelineService } from '../../services/timeline.service';
 import { AuthService } from '../../services/auth.service';
 import { HistoricalEvent } from '../../models/history.models';
 
@@ -15,6 +15,7 @@ import { HistoricalEvent } from '../../models/history.models';
 })
 export class SystemComponent implements OnInit {
   events: HistoricalEvent[] = [];
+  auditLog: AuditLogEntry[] = [];
   eventForm: FormGroup;
   editingId: string | number | null = null;
   errorMessage: string = '';
@@ -42,6 +43,17 @@ export class SystemComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadEvents();
+    this.loadAuditLog();
+  }
+
+  loadAuditLog(): void {
+    this.auditLog = this.timelineService.getAuditLog();
+  }
+
+  clearAudit(): void {
+    this.timelineService.clearAuditLog();
+    this.loadAuditLog();
+    this.showSuccess('Журнал изменений очищен.');
   }
 
   private showSuccess(msg: string): void {
@@ -95,6 +107,7 @@ export class SystemComponent implements OnInit {
       next: () => {
         this.resetForm();
         this.loadEvents();
+        this.loadAuditLog();
         this.showSuccess(wasEditing ? 'Событие успешно обновлено.' : 'Событие успешно добавлено.');
       },
       error: () => {
@@ -114,6 +127,7 @@ export class SystemComponent implements OnInit {
     this.timelineService.deleteEvent(id).subscribe({
       next: () => {
         this.loadEvents();
+        this.loadAuditLog();
         this.showSuccess('Событие удалено.');
       },
       error: () => {

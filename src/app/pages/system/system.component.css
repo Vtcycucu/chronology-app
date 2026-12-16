@@ -277,6 +277,88 @@
   background: #b91c1c;
 }
 
+.audit-panel {
+  margin-top: 20px;
+}
+
+.audit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.audit-header h3 {
+  margin: 0;
+}
+
+.audit-empty {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.audit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.audit-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+  font-size: 0.9rem;
+}
+
+.audit-email {
+  color: #64748b;
+  font-size: 0.84rem;
+  margin-left: 4px;
+}
+
+.audit-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.audit-create {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.audit-update {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.audit-delete {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.audit-target {
+  margin-top: 4px;
+  color: #334155;
+}
+
+.audit-time {
+  color: #64748b;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
 @media (max-width: 900px) {
   .grid-layout {
     grid-template-columns: 1fr;
@@ -299,5 +381,9 @@
   .btn-edit,
   .btn-del {
     flex: 1;
+  }
+
+  .audit-row {
+    flex-direction: column;
   }
 }
