@@ -6,6 +6,11 @@ import { AuditLogEntry, TimelineService } from '../../services/timeline.service'
 import { AuthService } from '../../services/auth.service';
 import { HistoricalEvent } from '../../models/history.models';
 
+export interface UserSummary {
+  name: string;
+  email: string;
+}
+
 @Component({
   selector: 'app-system',
   standalone: true,
@@ -15,6 +20,7 @@ import { HistoricalEvent } from '../../models/history.models';
 })
 export class SystemComponent implements OnInit {
   events: HistoricalEvent[] = [];
+  users: UserSummary[] = [];
   auditLog: AuditLogEntry[] = [];
   eventForm: FormGroup;
   editingId: string | number | null = null;
@@ -43,7 +49,17 @@ export class SystemComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadEvents();
+    this.loadUsers();
     this.loadAuditLog();
+  }
+
+  loadUsers(): void {
+    this.authService.getUsers().subscribe({
+      next: (list) => {
+        this.users = list;
+        this.cdr.markForCheck();
+      }
+    });
   }
 
   loadAuditLog(): void {

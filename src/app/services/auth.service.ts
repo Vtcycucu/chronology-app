@@ -48,6 +48,17 @@ export class AuthService {
     );
   }
 
+  getUsers(): Observable<{ name: string; email: string }[]> {
+    return this.getAllUsers().pipe(
+      map((users) =>
+        users.map((u) => ({
+          name: u.name || 'Без имени',
+          email: u.email
+        }))
+      )
+    );
+  }
+
   login(email: string, password: string): Observable<User | null> {
     const normalizedEmail = email.trim().toLowerCase();
     return this.getAllUsers().pipe(

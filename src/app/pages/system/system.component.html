@@ -28,6 +28,22 @@
     </div>
   </div>
 
+  <div class="list-panel users-panel">
+    <h3>Пользователи ({{ users.length }})</h3>
+    @if (users.length === 0) {
+      <p class="audit-empty">Пользователей пока нет.</p>
+    } @else {
+      <div class="users-list">
+        @for (user of users; track user.email) {
+          <div class="user-row">
+            <span class="user-name">{{ user.name }}</span>
+            <span class="user-email">{{ user.email }}</span>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
   <div class="grid-layout">
     <div class="form-panel">
       <h3>{{ editingId ? 'Редактировать событие' : 'Добавить новое событие' }}</h3>
